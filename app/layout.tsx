@@ -1,6 +1,8 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import Navigation from '@/components/Navigation'
+import AuthGuard from '@/components/AuthGuard'
+import ConditionalNavigation from '@/components/ConditionalNavigation'
 
 export const metadata: Metadata = {
   title: "Yashiven's Story 💕",
@@ -15,8 +17,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Navigation />
-        {children}
+        <AuthGuard>
+          <ConditionalNavigation />
+          {children}
+        </AuthGuard>
       </body>
     </html>
   )

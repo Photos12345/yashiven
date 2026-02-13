@@ -1,4 +1,3 @@
-import PhotoDisplay from '@/components/PhotoDisplay'
 import './proposal.css'
 
 export default function Proposal() {
@@ -12,12 +11,17 @@ export default function Proposal() {
         </div>
 
         <div className="content-section fade-in">
-          <div className="photo-placeholder proposal-photo">
-            <PhotoDisplay 
-              photoPath="/photos/proposal/photo1.jpg"
-              alt="Proposal Photo"
-              folderPath="proposal"
-            />
+          <div className="proposal-video-wrapper">
+            <video
+              className="proposal-video"
+              controls
+              playsInline
+              preload="metadata"
+            >
+              <source src="/videos/proposal/video.mp4" type="video/mp4" />
+              <source src="/videos/proposal/video.webm" type="video/webm" />
+              Your browser does not support the video tag.
+            </video>
           </div>
           
           <div className="text-content proposal-text">

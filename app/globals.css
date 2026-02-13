@@ -158,6 +158,96 @@ h3 {
   transform: scale(1.02);
 }
 
+/* Photo Slideshow */
+.photo-slideshow-container {
+  width: 100%;
+}
+
+.photo-slideshow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.slideshow-btn {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--strawberry) 0%, var(--tulip-pink) 100%);
+  color: white;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+}
+
+.slideshow-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+}
+
+.slideshow-frame {
+  flex: 1;
+  min-width: 0;
+  max-width: 800px;
+}
+
+.photo-slideshow .slideshow-frame:hover {
+  transform: none;
+}
+
+.slideshow-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.5rem;
+}
+
+.slideshow-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--strawberry);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.slideshow-dot:hover {
+  background: var(--strawberry-light);
+}
+
+.slideshow-dot.active {
+  background: var(--strawberry);
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  .slideshow-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .photo-slideshow {
+    gap: 0.5rem;
+  }
+}
+
 .text-content {
   font-size: 1.1rem;
   line-height: 1.8;

@@ -1,0 +1,213 @@
+.trip-container {
+  min-height: calc(100vh - 80px);
+  padding-top: 100px;
+  padding-bottom: 3rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.trip-hero {
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.trip-floating-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.trip-float {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.3;
+  animation: tripFloat 6s ease-in-out infinite;
+}
+
+.trip-float:nth-child(1) { top: 10%; left: 10%; }
+.trip-float:nth-child(2) { top: 20%; right: 15%; animation-delay: 0.5s; }
+.trip-float:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 1s; }
+.trip-float:nth-child(4) { bottom: 20%; right: 10%; animation-delay: 1.5s; }
+
+@keyframes tripFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+.trip-title {
+  font-size: 4rem;
+  color: white;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.trip-subtitle {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.trip-days-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.trip-day-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  padding: 2.5rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  border: 3px solid transparent;
+}
+
+.trip-day-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.trip-day-card:hover::before {
+  opacity: 0.1;
+}
+
+.trip-day-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border-color: #667eea;
+}
+
+.trip-day-number {
+  font-size: 4rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.trip-day-emoji {
+  font-size: 4rem;
+  margin: 1rem 0;
+  position: relative;
+  z-index: 1;
+  animation: emojiBounce 2s ease-in-out infinite;
+}
+
+@keyframes emojiBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.trip-day-card:hover .trip-day-emoji {
+  animation: emojiBounce 0.5s ease-in-out infinite;
+}
+
+.trip-day-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.trip-day-description {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.trip-day-arrow {
+  font-size: 2rem;
+  color: #667eea;
+  text-align: right;
+  transition: transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.trip-day-card:hover .trip-day-arrow {
+  transform: translateX(10px);
+}
+
+.trip-footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.trip-footer p {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.trip-footer-icons {
+  font-size: 2rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .trip-title {
+    font-size: 2.5rem;
+  }
+
+  .trip-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .trip-days-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .trip-day-card {
+    padding: 2rem;
+  }
+
+  .trip-day-number {
+    font-size: 3rem;
+  }
+
+  .trip-day-emoji {
+    font-size: 3rem;
+  }
+}
+

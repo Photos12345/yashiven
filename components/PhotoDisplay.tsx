@@ -73,8 +73,6 @@ export default function PhotoDisplay({ photoPath, alt, folderPath }: PhotoDispla
     <div className="photo-display-container">
       <a 
         href={`/photos/${folderPath}`} 
-        target="_blank" 
-        rel="noopener noreferrer"
         className="photo-folder-link"
       >
         📸 View Photos Folder

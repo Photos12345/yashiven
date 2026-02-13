@@ -1,0 +1,123 @@
+.vision-board-container {
+  min-height: calc(100vh - 80px);
+  padding-top: 100px;
+  padding-bottom: 3rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 100%);
+  background-size: 400% 400%;
+  animation: visionGradientShift 20s ease infinite;
+}
+
+@keyframes visionGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.vision-board-hero {
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+}
+
+.vision-board-title {
+  font-size: 4rem;
+  color: white;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+}
+
+.vision-board-subtitle {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.vision-board-photos {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.vision-photo-item {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vision-photo-item:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.vision-photo-label {
+  font-size: 2.5rem;
+  color: var(--strawberry);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--strawberry) 0%, var(--tulip-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.vision-photo-wrapper {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--tulip-pink) 0%, var(--strawberry-light) 100%);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vision-photo-image {
+  border-radius: 15px;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.vision-board-footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.vision-board-footer p {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 768px) {
+  .vision-board-title {
+    font-size: 2.5rem;
+  }
+
+  .vision-board-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .vision-board-photos {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 2rem;
+  }
+
+  .vision-photo-item {
+    padding: 1.5rem;
+  }
+
+  .vision-photo-label {
+    font-size: 2rem;
+  }
+}
+

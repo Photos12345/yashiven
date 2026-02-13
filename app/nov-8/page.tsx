@@ -1,4 +1,4 @@
-import PhotoDisplay from '@/components/PhotoDisplay'
+import PhotoSlideshow from '@/components/PhotoSlideshow'
 
 export default function Nov8() {
   return (
@@ -11,11 +11,7 @@ export default function Nov8() {
 
         <div className="content-section fade-in">
           <div className="photo-placeholder">
-            <PhotoDisplay 
-              photoPath="/photos/nov-8/photo1.jpg"
-              alt="November 8 Photo"
-              folderPath="nov-8"
-            />
+            <PhotoSlideshow folderPath="nov-8" alt="November 8" />
           </div>
           
           <div className="text-content">
@@ -27,7 +23,7 @@ export default function Nov8() {
             </p>
           </div>
 
-          <div className="decorative-element">🌰 💻 🌷</div>
+          <div className="decorative-element">💻 🌷</div>
         </div>
       </div>
     </div>

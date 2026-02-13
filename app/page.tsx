@@ -12,7 +12,20 @@ export default function Home() {
     { date: '4 Dec', title: 'Special Meetup', href: '/dec-4', emoji: '💕', color: 'var(--strawberry)' },
     { date: '7 Dec', title: 'Meetup', href: '/dec-7', emoji: '🍓', color: 'var(--strawberry-light)' },
     { date: '10 Dec', title: 'Meetup', href: '/dec-10', emoji: '🌷', color: 'var(--tulip-pink)' },
+    { date: '24 Dec', title: 'Meetup', href: '/dec-24', emoji: '💕', color: 'var(--strawberry)' },
     { date: '26 Dec', title: 'Third Date', href: '/dec-26', emoji: '🎄', color: 'var(--tulip-purple)' },
+    { date: 'Trip', title: 'Our Trip Together', href: '/trip', emoji: '✈️', color: 'var(--pistachio)' },
+    { date: 'Vision', title: 'Vision Board', href: '/vision-board', emoji: '✨', color: 'var(--tulip-purple)' },
+    { date: '', title: 'My Biggest Mistake', href: '/my-biggest-mistake', emoji: '', color: 'var(--pistachio-dark)' },
+    { date: '3 Jan', title: 'Meetup', href: '/jan-3', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '13 Jan', title: 'Meetup', href: '/jan-13', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '15 Jan', title: 'Meetup', href: '/jan-15', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '16 Jan', title: 'Meetup', href: '/jan-16', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '19 Jan', title: 'Meetup', href: '/jan-19', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '28 Jan', title: 'Meetup', href: '/jan-28', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '31 Jan', title: 'Meetup', href: '/jan-31', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '2 Feb', title: 'Meetup', href: '/feb-2', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '5 Feb', title: 'Meetup', href: '/feb-5', emoji: '💕', color: 'var(--strawberry)' },
     { date: 'Special', title: 'Proposal', href: '/proposal', emoji: '💍', color: 'var(--strawberry)' },
   ]
 
@@ -22,11 +35,11 @@ export default function Home() {
         <div className="floating-elements">
           <span className="float">🌷</span>
           <span className="float" style={{ animationDelay: '0.5s' }}>🍓</span>
-          <span className="float" style={{ animationDelay: '1s' }}>🌰</span>
+          <Link href="/how-much-i-love-you" className="float float-link" style={{ animationDelay: '1s' }}>💕</Link>
           <span className="float" style={{ animationDelay: '1.5s' }}>🌷</span>
         </div>
         <h1 className="hero-title fade-in">Yashiven's Story</h1>
-        <p className="hero-subtitle fade-in">A beautiful journey filled with pistachios, strawberries, and tulips 💕</p>
+        <p className="hero-subtitle fade-in">A beautiful journey filled with strawberries and tulips 💕</p>
       </div>
 
       <div className="moments-grid">
@@ -42,7 +55,12 @@ export default function Home() {
 
       <div className="home-footer">
         <p>Made with 💕 and lots of love</p>
-        <div className="footer-icons">🌷 🍓 🌰 💕</div>
+        <div className="footer-icons">
+          <Link href="/flowers" className="footer-icon-link">🌷</Link>
+          <Link href="/photos" className="footer-icon-link">📸</Link>
+          <span>🍓</span>
+          <Link href="/how-much-i-love-you" className="footer-icon-link">💕</Link>
+        </div>
       </div>
     </div>
   )

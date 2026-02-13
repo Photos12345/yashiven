@@ -1,0 +1,94 @@
+.mistake-container {
+  min-height: calc(100vh - 80px);
+  padding-top: 100px;
+  padding-bottom: 3rem;
+  background: linear-gradient(135deg, #ffe4e6 0%, #ffb3d9 25%, #ff6b9d 50%, #ffb3d1 100%);
+  background-size: 400% 400%;
+  animation: mistakeGradientShift 20s ease infinite;
+}
+
+@keyframes mistakeGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.mistake-hero {
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+}
+
+.mistake-title {
+  font-size: 3.5rem;
+  color: white;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+}
+
+.mistake-subtitle {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.mistake-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.mistake-text-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  padding: 3rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  line-height: 2;
+}
+
+.mistake-text-section p {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  text-align: justify;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.mistake-text-section p:last-child {
+  margin-bottom: 0;
+}
+
+.mistake-footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.mistake-footer p {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 768px) {
+  .mistake-title {
+    font-size: 2.5rem;
+  }
+
+  .mistake-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .mistake-content {
+    padding: 1rem;
+  }
+
+  .mistake-text-section {
+    padding: 2rem 1.5rem;
+  }
+
+  .mistake-text-section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+}
+
