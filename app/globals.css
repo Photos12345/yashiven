@@ -132,6 +132,7 @@ h3 {
   width: 100%;
   max-width: 800px;
   position: relative;
+  aspect-ratio: 4 / 3;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
@@ -147,9 +148,9 @@ h3 {
 
 .photo-image {
   width: 100%;
-  height: auto;
+  height: 100%;
   border-radius: 15px;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transition: transform 0.3s ease;
 }

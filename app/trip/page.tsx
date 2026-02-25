@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import PageWithNav from '@/components/PageWithNav'
 import './trip.css'
 
 export default function Trip() {
@@ -9,6 +10,7 @@ export default function Trip() {
   ]
 
   return (
+    <PageWithNav category="special">
     <div className="trip-container">
       <div className="trip-hero">
         <div className="trip-floating-elements">
@@ -38,6 +40,7 @@ export default function Trip() {
         <div className="trip-footer-icons">✈️ 🗺️ 🧳 📸 💕</div>
       </div>
     </div>
+    </PageWithNav>
   )
 }
 

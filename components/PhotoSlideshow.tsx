@@ -3,9 +3,9 @@
 import Image from 'next/image'
 import { useState, useEffect, useCallback } from 'react'
 
-const MAX_PHOTOS = 25
+const MAX_PHOTOS = 10
 const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp']
-const AUTO_ADVANCE_MS = 5000
+const AUTO_ADVANCE_MS = 1000
 
 interface PhotoSlideshowProps {
   folderPath: string
@@ -25,12 +25,14 @@ export default function PhotoSlideshow({ folderPath, alt }: PhotoSlideshowProps)
   const [sources, setSources] = useState<string[]>([])
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
+  const [isHovering, setIsHovering] = useState(false)
 
   const basePath = `/photos/${folderPath}`
 
   useEffect(() => {
     let cancelled = false
     const found: string[] = []
+    let consecutiveEmpty = 0
 
     const tryPhotoNumber = (n: number): Promise<void> => {
       if (cancelled || n > MAX_PHOTOS) {
@@ -40,6 +42,7 @@ export default function PhotoSlideshow({ folderPath, alt }: PhotoSlideshowProps)
         }
         return Promise.resolve()
       }
+      const startCount = found.length
       const names = [`photo${n}`, `Photo${n}`]
       const attempts: string[] = []
       names.forEach((name) => {
@@ -50,6 +53,20 @@ export default function PhotoSlideshow({ folderPath, alt }: PhotoSlideshowProps)
       let idx = 0
       const tryOne = (): Promise<void> => {
         if (cancelled || idx >= attempts.length) {
+          // No variant found for this number.
+          if (!cancelled) {
+            if (found.length === startCount) {
+              consecutiveEmpty += 1
+            } else {
+              consecutiveEmpty = 0
+            }
+            // Stop early if we've hit several empty slots in a row – assume no more photos.
+            if (consecutiveEmpty >= 2) {
+              setSources([...found])
+              setIsLoading(false)
+              return Promise.resolve()
+            }
+          }
           return tryPhotoNumber(n + 1)
         }
         const path = attempts[idx]
@@ -58,6 +75,7 @@ export default function PhotoSlideshow({ folderPath, alt }: PhotoSlideshowProps)
           .then((src) => {
             if (cancelled) return
             found.push(src)
+            consecutiveEmpty = 0
             return tryPhotoNumber(n + 1)
           })
           .catch(() => tryOne())
@@ -81,10 +99,11 @@ export default function PhotoSlideshow({ folderPath, alt }: PhotoSlideshowProps)
   }, [sources.length])
 
   useEffect(() => {
+    if (!isHovering) return
     if (sources.length <= 1) return
     const t = setInterval(goNext, AUTO_ADVANCE_MS)
     return () => clearInterval(t)
-  }, [sources.length, goNext])
+  }, [sources.length, goNext, isHovering])
 
   if (isLoading && sources.length === 0) {
     return (
@@ -115,7 +134,11 @@ export default function PhotoSlideshow({ folderPath, alt }: PhotoSlideshowProps)
   const currentSrc = sources[currentIndex]
 
   return (
-    <div className="photo-display-container photo-slideshow-container">
+    <div
+      className="photo-display-container photo-slideshow-container"
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
       <a href={`/photos/${folderPath}`} className="photo-folder-link">
         View Photos Folder
       </a>
@@ -131,7 +154,7 @@ export default function PhotoSlideshow({ folderPath, alt }: PhotoSlideshowProps)
             width={800}
             height={600}
             className="photo-image"
-            unoptimized
+            sizes="(max-width: 900px) 100vw, 800px"
           />
         </div>
         <button type="button" className="slideshow-btn slideshow-next" onClick={goNext} aria-label="Next photo">

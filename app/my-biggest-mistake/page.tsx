@@ -1,7 +1,9 @@
+import PageWithNav from '@/components/PageWithNav'
 import './mistake.css'
 
 export default function MyBiggestMistake() {
   return (
+    <PageWithNav category="special">
     <div className="mistake-container">
       <div className="mistake-hero">
         <h1 className="mistake-title fade-in">💔 My Biggest Mistake</h1>
@@ -31,6 +33,7 @@ export default function MyBiggestMistake() {
         <p>💕 Growth comes from acknowledging our mistakes</p>
       </div>
     </div>
+    </PageWithNav>
   )
 }
 

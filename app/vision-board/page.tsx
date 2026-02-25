@@ -2,10 +2,12 @@
 
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
+import PageWithNav from '@/components/PageWithNav'
 import './vision-board.css'
 
 export default function VisionBoard() {
   return (
+    <PageWithNav category="special">
     <div className="vision-board-container">
       <div className="vision-board-hero">
         <h1 className="vision-board-title fade-in">✨ Our Vision Board</h1>
@@ -29,6 +31,7 @@ export default function VisionBoard() {
         <p>Together, we can make all our dreams come true 💕</p>
       </div>
     </div>
+    </PageWithNav>
   )
 }
 

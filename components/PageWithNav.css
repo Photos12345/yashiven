@@ -1,0 +1,98 @@
+.page-with-nav {
+  position: relative;
+  min-height: calc(100vh - 80px);
+}
+
+.page-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--strawberry) 0%, var(--tulip-pink) 100%);
+  border: none;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: opacity 0.2s, background 0.2s, transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  z-index: 10;
+}
+
+.page-nav-prev {
+  left: 1.25rem;
+}
+
+.page-nav-next {
+  right: 1.25rem;
+}
+
+.page-nav-arrow:hover:not(:disabled) {
+  opacity: 0.95;
+  background: linear-gradient(135deg, var(--strawberry-dark) 0%, var(--strawberry) 100%);
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.page-nav-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.page-nav-content {
+  flex: 1;
+  min-width: 0;
+  transition: transform 0.28s ease-out, opacity 0.28s ease-out;
+}
+
+.page-nav-content.page-exit-left {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.page-nav-content.page-exit-right {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.page-nav-content.page-enter-from-right {
+  animation: pageEnterFromRight 0.28s ease-out forwards;
+}
+
+.page-nav-content.page-enter-from-left {
+  animation: pageEnterFromLeft 0.28s ease-out forwards;
+}
+
+@keyframes pageEnterFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pageEnterFromLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-nav-arrow {
+    width: 44px;
+    min-width: 44px;
+    font-size: 1.4rem;
+  }
+}

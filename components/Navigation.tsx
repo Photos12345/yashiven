@@ -20,6 +20,7 @@ export default function Navigation() {
         { href: '/nov-19', label: '19 Nov', emoji: '🌹' },
         { href: '/nov-29', label: '29 Nov', emoji: '✨' },
         { href: '/dec-26', label: '26 Dec', emoji: '🎄' },
+        { href: '/feb-13', label: '13 Feb', emoji: '💘' },
       ],
       meetups: [
         { href: '/dec-4', label: '4 Dec', emoji: '💕' },
@@ -35,6 +36,9 @@ export default function Navigation() {
         { href: '/jan-31', label: '31 Jan', emoji: '💕' },
         { href: '/feb-2', label: '2 Feb', emoji: '💕' },
         { href: '/feb-5', label: '5 Feb', emoji: '💕' },
+        { href: '/feb-9', label: '9 Feb', emoji: '💕' },
+        { href: '/feb-16', label: '16 Feb', emoji: '💕' },
+        { href: '/feb-17', label: '17 Feb', emoji: '💕' },
       ],
       special: [
         { href: '/trip', label: 'Trip', emoji: '✈️' },
@@ -124,7 +128,7 @@ function NavGroup({
         <span className="nav-caret">▾</span>
       </button>
 
-      <div className="nav-dropdown" role="menu" aria-label={label}>
+      <div className="nav-dropdown" data-group={id} role="menu" aria-label={label}>
         {links.map((link) => {
           const linkActive = pathname === link.href
           return (

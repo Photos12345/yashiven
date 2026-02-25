@@ -1,8 +1,10 @@
 import PhotoSlideshow from '@/components/PhotoSlideshow'
+import PageWithNav from '@/components/PageWithNav'
 import '../trip.css'
 
 export default function TripDay2() {
   return (
+    <PageWithNav category="special">
     <div className="page-container">
       <div className="container">
         <div className="date-header">
@@ -28,6 +30,7 @@ export default function TripDay2() {
         </div>
       </div>
     </div>
+    </PageWithNav>
   )
 }
 

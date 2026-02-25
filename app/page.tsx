@@ -26,6 +26,10 @@ export default function Home() {
     { date: '31 Jan', title: 'Meetup', href: '/jan-31', emoji: '💕', color: 'var(--strawberry)' },
     { date: '2 Feb', title: 'Meetup', href: '/feb-2', emoji: '💕', color: 'var(--strawberry)' },
     { date: '5 Feb', title: 'Meetup', href: '/feb-5', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '9 Feb', title: 'Meetup', href: '/feb-9', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '13 Feb', title: 'Fourth Date', href: '/feb-13', emoji: '💘', color: 'var(--tulip-purple)' },
+    { date: '16 Feb', title: 'Meetup', href: '/feb-16', emoji: '💕', color: 'var(--strawberry)' },
+    { date: '17 Feb', title: 'Meetup', href: '/feb-17', emoji: '💕', color: 'var(--strawberry)' },
     { date: 'Special', title: 'Proposal', href: '/proposal', emoji: '💍', color: 'var(--strawberry)' },
   ]
 
@@ -58,6 +62,7 @@ export default function Home() {
         <div className="footer-icons">
           <Link href="/flowers" className="footer-icon-link">🌷</Link>
           <Link href="/photos" className="footer-icon-link">📸</Link>
+          <Link href="/meals" className="footer-icon-link">🍽️</Link>
           <span>🍓</span>
           <Link href="/how-much-i-love-you" className="footer-icon-link">💕</Link>
         </div>

@@ -1,7 +1,9 @@
+import PageWithNav from '@/components/PageWithNav'
 import './proposal.css'
 
 export default function Proposal() {
   return (
+    <PageWithNav category="special">
     <div className="proposal-page">
       <div className="container">
         <div className="proposal-header fade-in">
@@ -48,6 +50,7 @@ export default function Proposal() {
         </div>
       </div>
     </div>
+    </PageWithNav>
   )
 }
 

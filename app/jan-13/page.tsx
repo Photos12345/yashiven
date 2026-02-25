@@ -1,7 +1,9 @@
 import PhotoSlideshow from '@/components/PhotoSlideshow'
+import PageWithNav from '@/components/PageWithNav'
 
 export default function Jan13() {
   return (
+    <PageWithNav category="meetups">
     <div className="page-container">
       <div className="container">
         <div className="date-header">
@@ -16,8 +18,6 @@ export default function Jan13() {
           
           <div className="text-content">
             <p>
-              {/* Add your written content here */}
-              Our January 13 meetup... Write here about what made this day special.
             </p>
           </div>
 
@@ -25,5 +25,6 @@ export default function Jan13() {
         </div>
       </div>
     </div>
+    </PageWithNav>
   )
 }
