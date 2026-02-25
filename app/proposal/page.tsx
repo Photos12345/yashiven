@@ -27,9 +27,7 @@ export default function Proposal() {
           </div>
           
           <div className="text-content proposal-text">
-            <p>
-              {/* Add your proposal message here */}
-              hmmm
+            <p>WHY?
             </p>
             
             <p style={{ marginTop: '1.5rem' }}>
