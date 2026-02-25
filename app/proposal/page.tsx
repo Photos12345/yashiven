@@ -31,7 +31,7 @@ export default function Proposal() {
             </p>
             
             <p style={{ marginTop: '1.5rem' }}>
-              hmmm
+              What was the need.
             </p>
           </div>
 
