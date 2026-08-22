@@ -18,8 +18,6 @@ export default function Feb9() {
 
             <div className="text-content">
               <p>
-                {/* Add your written content here */}
-                Our February 9 meetup... Write here about what made this day special.
               </p>
             </div>
 
